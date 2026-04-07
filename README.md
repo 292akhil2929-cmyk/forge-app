@@ -1,103 +1,98 @@
-# 🎓 Student OS — Your Academic Command Center
+# Forge — AI-Powered Student OS
 
-> The all-in-one OS for students. Tasks, AI scheduling, notes, discipline system, decision engine — all in one app.
+> Built by a CS sophomore @ BITS Pilani Dubai who got tired of juggling 5 different apps to manage college life.
+
+Forge is a full-stack productivity OS for students — combining an AI scheduling engine, gamified discipline tracker, decision coach, rich notes, and study analytics into a single, cohesive app. No backend server required: all state is persisted locally, so it deploys for free and loads instantly.
 
 ---
 
-## 🚀 Quick Start
+## Live Demo
 
-### 1. Install dependencies
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/292akhil2929-cmyk/forge-app&env=ANTHROPIC_API_KEY&envDescription=Anthropic+API+key+for+AI+features)
+
+---
+
+## What It Does
+
+| Module | What it solves |
+|---|---|
+| **Smart Scheduler** | Paste in your tasks and classes — Claude builds an optimized full-day plan around your energy and deadlines |
+| **Decision Engine** | Stuck on a choice? Get structured pros/cons, a regret score, and a clear recommendation |
+| **Discipline System** | XP, levels, streaks, and badges turn boring habits into something you want to maintain |
+| **College Hub** | Assignment tracker + weekly timetable in one view |
+| **Notes + AI** | Markdown editor with one-click summarize / explain / quiz / expand |
+| **Analytics** | XP trends, consistency score, badge collection — see your momentum over time |
+| **Smart Nudges** | Deadline warnings, streak-at-risk alerts, inactivity reminders |
+
+---
+
+## Tech Stack
+
+```
+Frontend     Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion
+State        Zustand (persisted to localStorage — no backend needed)
+AI           Anthropic Claude API (claude-sonnet-4-6) via streaming API routes
+Charts       Recharts
+Icons        Lucide React
+Deploy       Vercel (1-click)
+```
+
+---
+
+## Quick Start
+
 ```bash
+git clone https://github.com/292akhil2929-cmyk/forge-app
+cd forge-app
 npm install --legacy-peer-deps
-```
 
-### 2. Set up environment
-```bash
 cp .env.local.example .env.local
-# Edit .env.local and add your Anthropic API key
-```
+# Add ANTHROPIC_API_KEY — get one free at console.anthropic.com
 
-Get your API key at: https://console.anthropic.com
-
-### 3. Run development server
-```bash
 npm run dev
+# → http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+AI features (scheduler, decision engine, notes assistant) need the API key.
+Everything else — tasks, discipline, college hub, analytics — works offline.
 
 ---
 
-## 🌐 Deploy to Vercel (Free)
-
-1. Push this repo to GitHub
-2. Go to [vercel.com](https://vercel.com) → New Project → Import repo
-3. Add environment variable: `ANTHROPIC_API_KEY = your_key`
-4. Deploy → Done ✅
-
----
-
-## ✨ Features
-
-| Feature | Description |
-|---|---|
-| 🏠 **Dashboard** | Today's tasks, XP, streak, deadlines, AI schedule at a glance |
-| 🧠 **Decision Engine** | Ask the AI coach anything — get clear decisions, pros/cons, regret score |
-| ⚡ **Discipline System** | XP, levels, streaks, badges — gamified study habit building |
-| 🎓 **College Hub** | Assignments with deadlines + weekly timetable view |
-| 📝 **Notes System** | Rich markdown editor with AI summarize/explain/quiz/expand |
-| 📅 **Smart Scheduler** | AI builds your entire day — tasks, classes, breaks balanced |
-| 📊 **Analytics** | XP over time, consistency score, task charts, badge collection |
-| 🔔 **Smart Nudges** | Streak risk, deadline warnings, inactivity reminders |
-| ⚙️ **Settings** | Name, schedule preferences, nudge control |
-
----
-
-## 🛠 Tech Stack
-
-- **Framework**: Next.js 14 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **State**: Zustand (persisted to localStorage)
-- **AI**: Anthropic Claude API (claude-sonnet-4-6)
-- **Charts**: Recharts
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-
----
-
-## 📁 Project Structure
+## Architecture
 
 ```
-student-os/
-├── app/                    # Next.js App Router pages
-│   ├── api/ai/            # AI API routes (decision, schedule, notes)
-│   ├── dashboard/         # Home page
-│   ├── decision/          # AI Decision Engine
-│   ├── tasks/             # Tasks & discipline
-│   ├── college/           # Assignments & timetable
-│   ├── notes/             # Notes system
-│   ├── scheduler/         # Smart scheduler
-│   ├── analytics/         # Progress analytics
-│   └── settings/          # User settings
-├── components/            # React components by feature
-├── lib/
-│   └── store/             # Zustand state store
-├── types/                 # TypeScript types
-└── public/                # Static assets
+app/
+├── api/ai/             # Streaming Claude API routes
+│   ├── decision/       # Structured reasoning + regret score
+│   ├── schedule/       # Full-day plan generation
+│   └── notes/          # Summarize / quiz / explain
+├── dashboard/          # Today view: tasks, XP, deadlines, AI schedule
+├── decision/           # Decision Engine UI
+├── tasks/              # Task list + discipline tracker
+├── college/            # Assignments + timetable
+├── notes/              # Notes CRUD + AI toolbar
+├── scheduler/          # Smart Scheduler
+├── analytics/          # Charts and stats
+└── settings/
+
+lib/store/              # Zustand slices: tasks, notes, user, schedule
+types/                  # Full TypeScript coverage
 ```
 
 ---
 
-## 🔑 Environment Variables
+## Why I Built This
 
-| Variable | Description |
-|---|---|
-| `ANTHROPIC_API_KEY` | Your Anthropic API key (required for AI features) |
-
-AI features that require the key: Decision Engine, Smart Scheduler, Notes AI assistant.
-All other features (tasks, notes, college hub, gamification) work without it.
+I kept context-switching between Notion, Google Calendar, a habit tracker, and my notes app. Forge collapses all of that into one place with AI that actually understands a student's schedule — not just a generic to-do list.
 
 ---
 
-Built with Claude Code
+## Environment Variables
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | For AI features | Powers scheduler, decision engine, notes AI |
+
+---
+
+Built by [Akhil](https://github.com/292akhil2929-cmyk) · BITS Pilani Dubai Campus · CS 2026
