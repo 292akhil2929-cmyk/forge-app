@@ -1,9 +1,10 @@
 "use client";
 import { useState } from "react";
-import { Plus, Trash2, Wand2, Loader2, GripVertical, Settings2 } from "lucide-react";
+import { Plus, Trash2, Wand2, Settings2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAppStore } from "@/lib/store/useAppStore";
 import { CATEGORIES, CATEGORY_COLORS, cn } from "@/lib/utils";
+import { buildSchedule } from "@/lib/scheduler";
 import type { Category, Priority, PlannerTask } from "@/types";
 
 const PRIORITY_STYLE: Record<Priority, string> = {
@@ -20,7 +21,6 @@ export default function TaskInput({ date }: Props) {
   const [duration, setDuration] = useState(60);
   const [priority, setPriority] = useState<Priority>("medium");
   const [category, setCategory] = useState<Category>("study");
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [showPrefs, setShowPrefs] = useState(false);
 
@@ -31,23 +31,15 @@ export default function TaskInput({ date }: Props) {
     setTitle("");
   };
 
-  const handleGenerate = async () => {
+  const handleGenerate = () => {
     if (tasks.length === 0) { setError("Add at least one task first."); return; }
-    setLoading(true); setError("");
-    try {
-      const res = await fetch("/api/ai/planner", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tasks, prefs, date }),
-      });
-      const data = await res.json();
-      if (data.error) throw new Error(data.error);
-      savePlan(date, tasks, data.blocks);
-    } catch (e: any) {
-      setError(e.message ?? "AI generation failed. Add ANTHROPIC_API_KEY to .env.local");
-    } finally {
-      setLoading(false);
+    setError("");
+    const blocks = buildSchedule(tasks, prefs);
+    if (blocks.length === 0) {
+      setError("Not enough time in your schedule. Check your wake/sleep times.");
+      return;
     }
+    savePlan(date, tasks, blocks);
   };
 
   return (
@@ -167,10 +159,9 @@ export default function TaskInput({ date }: Props) {
       {tasks.length > 0 && (
         <button
           onClick={handleGenerate}
-          disabled={loading}
-          className="btn-primary w-full justify-center disabled:opacity-50"
+          className="btn-primary w-full justify-center"
         >
-          {loading ? <><Loader2 size={14} className="animate-spin" /> Generating…</> : <><Wand2 size={14} /> Build My Schedule</>}
+          <><Wand2 size={14} /> Build My Schedule</>
         </button>
       )}
     </div>
